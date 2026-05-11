@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>choosecloud</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            background: linear-gradient(120deg,#c6f2e8,#d4edfb);
+            min-height:100vh;
+          font-family:"PingFangSC","Microsoft YaHei",sans-serif;
+            overflow-x:hidden;
+            padding:30px 15px;
+        }
+        .star{
+            position:fixed;
+            color:#ffffff;
+            font-size:15px;
+            opacity:0.7;
+            animation: fall linear infinite;
+            z-index:-1;
+        }
+        @keyframes fall{
+            0%{transform:translateY(-10px) rotate(0deg);opacity:0;}
+            10%{opacity:1;}
+            90%{opacity:1;}
+            100%{transform:translateY(100vh) rotate(360deg);opacity:0;}
+        }
+        .box{
+            max-width:480px;
+            margin:0 auto;
+            background:rgba(255,255,255,0.85);
+            border-radius:22px;
+            padding:35px 25px;
+            box-shadow:0 6px 20px #b8e4dd;
+        }
+        h1{
+            text-align:center;
+            color:#48a9b8;
+            margin-bottom:10px;
+            font-size:26px;
+        }
+        .motto{
+            text-align:center;
+            color:#66b8c4;
+            font-size:15px;
+            margin-bottom:15px;
+            line-height:1.6;
+        }
+        #fortune{
+            text-align:center;
+            color:#52b8b4;
+            font-size:16px;
+            margin-bottom:20px;
+        }
+        .part{
+            margin-bottom:35px;
+        }
+        h2{
+            color:#52b8b4;
+            font-size:19px;
+            margin-bottom:15px;
+        }
+        input{
+            width:100%;
+            padding:13px 16px;
+            margin:7px 0;
+            border:2px solid #b8e4dd;
+            border-radius:12px;
+            font-size:16px;
+            background:#f7fefc;
+            outline:none;
+        }
+        input:focus{
+            border-color:#62c8c2;
+        }
+        button{
+            width:100%;
+            padding:14px;
+            margin-top:12px;
+            background:linear-gradient(45deg,#62c8c2,#78d2e8);
+            color:#fff;
+            border:none;
+            border-radius:12px;
+            font-size:17px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+        .small-btn {
+            width: auto;
+            padding: 8px 16px;
+            margin-top: 10px;
+            background: #78d2e8;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size:14px;
+        }
+        .res{
+            margin-top:18px;
+            padding:18px;
+            background:#edf9f7;
+            border-radius:12px;
+            text-align:center;
+            font-size:21px;
+            color:#3b9ca8;
+            font-weight:bold;
+            min-height:60px;
+        }
+    </style>
+</head>
+<body>
+<div class="box">
+    <h1>choosecloud</h1>
+    <div class="motto">
+        嗯<br>
+        让我烧烤一下 ✨
+    </div>
+    <div id="fortune"></div>
+    <div class="part">
+        <h2>填入三个选项</h2>
+        <input type="text" id="a1" placeholder="选项一">
+        <input type="text" id="a2" placeholder="选项二">
+        <input type="text" id="a3" placeholder="选项三">
+        <button onclick="randPick()">帮我随机选一个</button>
+        <button onclick="resetOption()" class="small-btn">重置重新选</button>
+        <div class="res" id="res1">云朵生成中...</div>
+    </div>
+    <div class="part">
+        <h2>❓好纠结啊好纠结！随便吧！</h2>
+        <input type="text" id="qus" placeholder="写下你的问题">
+        <button onclick="yesno()">给出答案</button>
+        <button onclick="resetYesNo()" class="small-btn">重置重新问</button>
+        <div class="res" id="res2">云朵生成中...</div>
+    </div>
+</div>
+<script>
+for(let i=0;i<42;i++){
+    let s=document.createElement('div');
+    s.className='star';
+    s.innerHTML='★';
+    s.style.left=Math.random()*100+'%';
+    s.style.animationDuration=(Math.random()*5+7)+'s';
+    document.body.appendChild(s);
+}
+const fortunes = [
+    "今天会收到意想不到的惊喜！",
+    "不必纠结，顺其自然就很好",
+    "会遇到温柔的人和事✨",
+    "好运正在慢慢向你靠近",
+    "今天的你值得被好好对待",
+    "所有烦恼都会悄悄散去"
+];
+document.getElementById("fortune").innerText = fortunes[Math.floor(Math.random() * fortunes.length)];
+function randPick(){
+    let arr=[
+        document.getElementById('a1').value.trim(),
+        document.getElementById('a2').value.trim(),
+        document.getElementById('a3').value.trim()
+    ].filter(x=>x!=='');
+    if(arr.length<2){
+        document.getElementById('res1').innerText='至少填两个选项哦';
+        return;
+    }
+    let r=arr[Math.floor(Math.random()*arr.length)];
+    document.getElementById('res1').innerText='为你选定：'+r;
+}
+function resetOption() {
+    document.getElementById('a1').value = '';
+    document.getElementById('a2').value = '';
+    document.getElementById('a3').value = '';
+    document.getElementById('res1').innerText = '☁️☁️☁️';
+}
+function yesno(){
+    let q=document.getElementById('qus').value.trim();
+    if(!q){
+        document.getElementById('res2').innerText='先写下你的问题吧';
+        return;
+    }
+    let ans=[
+        '✨是哦，可以放心去做',
+        '✨大概率是好事降临',
+        '否，先别急着做决定',
+        '不太建议现在行动',
+        '⭐随缘就好，不必纠结',
+        '相信自己的直觉就好'
+    ];
+    let r=ans[Math.floor(Math.random()*ans.length)];
+    document.getElementById('res2').innerText=r;
+}
+function resetYesNo() {
+    document.getElementById('qus').value = '';
+    document.getElementById('res2').innerText = '☁️☁️☁️';
+}
+</script>
+</body>
+</html>
+
